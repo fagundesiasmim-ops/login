@@ -49,6 +49,25 @@ app.post("/media",(req,res) =>{
     })
    
 })
+
+app.post("/login", (req, res) => {
+    const { email, senha } = req.body;
+    if (!email || !senha ) {
+        return res.status(404).json({ erro: "dados incompleto" })
+    }
+     if (email=='admin@admin.com' && senha == '123456'){
+        res.json(
+            {
+                token:'123456'
+            }
+        )
+     }else{
+        return res.status(404).json({ erro: "dados incorretos" })
+     }
+})
+    
+
+
 //finalzao
 app.listen(port, () => {
     console.log(`servidor rodando em http://localhost:${port}`)
